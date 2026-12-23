@@ -6,18 +6,23 @@ const verify = require('../verifyToken');
 // Update
 router.put('/:id', verify, async (req, res) => {
   if (req.user.id === req.params.id || req.user.isAdmin) {
-    if (req.body.password) {
-      req.body.password = CryptoJS.AES.encrypt(
-        req.body.password,
-        process.env.SECRET_KEY
-      ).toString();
-    }
+    const updateData = { ...req.body };
+
+// Prevent users from changing their admin permission
+delete updateData.isAdmin;
+
+if (updateData.password) {
+  updateData.password = CryptoJS.AES.encrypt(
+    updateData.password,
+    process.env.SECRET_KEY
+  ).toString();
+}
 
     try {
       const updatedUser = await User.findByIdAndUpdate(
         req.params.id,
         {
-          $set: req.body,
+          $set: updateData,
         },
         { new: true }
       );

@@ -83,6 +83,27 @@ router.get('/random', verify, async (req, res) => {
 });
 
 // Get all
+// Search movies by title
+router.get('/search', verify, async (req, res) => {
+  try {
+    const searchTerm = req.query.title;
+
+    if (!searchTerm || !searchTerm.trim()) {
+      return res.status(200).json([]);
+    }
+
+    const movies = await Movie.find({
+      title: { $regex: searchTerm.trim(), $options: 'i' },
+    }).limit(20);
+
+    res.status(200).json(movies);
+  } catch (err) {
+    console.error('Movie search error:', err);
+    res.status(500).json({ message: 'Unable to search movies' });
+  }
+});
+
+// Get all
 router.get('/', verify, async (req, res) => {
   const query = req.query.new;
 

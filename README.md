@@ -1,128 +1,142 @@
-<div id="top"></div>
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
+# MyFlix – Movie Streaming Web Application
 
-<h3 align="center">Netflix Clone</h3>
+MyFlix is a Netflix-inspired movie streaming web application developed using React.js, Node.js, Express.js, and MongoDB Atlas. It allows users to register, log in, browse movies, search for movies, and watch trailers.
 
-  <p align="center">
-    A full-stack Netflix clone that comes with an admin dashboard.
-    <br />
-    <br />
-  </p>
-</div>
+## Features
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</details>
+- User registration and login
+- JWT-based authentication
+- Browse movies and TV series
+- Search movies by title
+- Movie posters and descriptions
+- Watch movie trailers
+- MongoDB Atlas database integration
+- Admin panel
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+## Technologies Used
 
-This is a Netflix clone written using the MERN stack. It features a client side which allows users to register, login, browse and watch content categorized by type (movie or series) and genre. It also features an admin dashboard which is a fully functional CMS that allows admins to view, create, modify and delete users, content and content lists. 
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend |
+| Node.js | Backend runtime |
+| Express.js | REST API |
+| MongoDB Atlas | Database |
+| Mongoose | Database modeling |
+| JWT | Authentication |
+| SCSS / CSS | Styling |
+| Git & GitHub | Version control |
+| AWS EC2 | Application hosting |
+| Nginx | Web server / reverse proxy |
+| PM2 | Process management |
+| Cloudflare Tunnel | Public access |
 
-<sub>Note: For copyright and licensing reasons, there are no actual movies or series to watch. All video content is made up of royalty free placeholder videos.</sub>
+## Project Structure
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+```text
+MyFlix/
+├── admin/                 # Admin application
+├── client/                # React frontend
+│   ├── public/
+│   └── src/
+├── models/                # MongoDB schemas
+│   ├── User.js
+│   ├── Movie.js
+│   └── List.js
+├── routes/                # Backend REST APIs
+│   ├── auth.js
+│   ├── users.js
+│   ├── movies.js
+│   └── lists.js
+├── scripts/               # Database maintenance scripts
+├── index.js               # Backend entry point
+├── verifyToken.js         # JWT authentication middleware
+├── package.json
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-### Built With
+## Installation and Setup
 
-* [Sass](https://sass-lang.com/)
-* [Material UI](https://mui.com/)
-* [React.js](https://reactjs.org/)
-* [Node.js](https://nodejs.org/en/)
-* [Express](https://expressjs.com/)
-* [JSON Web Token](https://jwt.io/)
-* [MongoDB](https://www.mongodb.com/)
-* [Mongoose](https://mongoosejs.com/)
-* [Firebase](https://firebase.google.com/)
+### 1. Clone the repository
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd MyFlix
+```
 
-<!-- GETTING STARTED -->
-## Getting Started
+### 2. Install backend dependencies
 
-To get a local copy up and running follow these simple steps.
+```bash
+npm install
+```
 
-### Prerequisites
+### 3. Install frontend dependencies
 
-* npm  
-  <br /> 
-  ```sh
-  npm install npm@latest -g
-  ```
+```bash
+cd client
+npm install
+cd ..
+```
 
-### Installation
+### 4. Configure environment variables
 
-1. Clone the repo  
-   <br /> 
-   ```sh
-   git clone https://github.com/ioanat94/netflix.git
-   ```
-2. Install NPM packages  
-   <br /> 
-   ```sh
-   npm install  // API dependencies
-   cd client
-   npm install  // Client side dependencies
-   cd ..
-   cd admin
-   npm install  // Admin dashboard dependencies
-   ```
-3. Run server and front end  
-   <br /> 
-   ```sh
-   cd ..
-   nodemon start  // Start server
-   cd client
-   npm start      // Start Netflix front end
-   cd ..
-   cd admin
-   npm start      // Start admin dashboard front end
-   ```
+Create a `.env` file in the project root:
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+```env
+MONGO_URL=your_mongodb_connection_string
+SECRET_KEY=your_secret_key
+```
 
-<!-- USAGE EXAMPLES -->
-## Usage
+Never upload your actual `.env` file to GitHub.
 
-- [Register](https://netflix-clone-it.herokuapp.com/register) an account using an email address, a username and a password.
-- [Login](https://netflix-clone-it.herokuapp.com/login) using the email and password you used to register.
-- You will see a featured movie or series and five random content lists. You can hover over the contents of the lists to see more information and a 'trailer'. You can click the 'Play' button on any of the movies or series shown to go to the 'Watch' page.
-- You can log out using the drop-down menu in the top right corner of the screen.
-- If you have an admin account, you can access the Admin Dashboard via the drop-down menu in the top right corner of the screen. Here you can:
-  - see user stats as well as the latest users and content
-  - see a list of all users, modify or delete them, and create new users
-  - see a list of all content, modify or delete them, and create new content
-  - see a list of all content lists, modify or delete them, and create new content lists
+### 5. Start the backend
 
-<sub>Note: For security reasons, only admin accounts can access the Admin Dashboard. I won't make these credentials public but I can share them upon request.</sub>
+```bash
+npm start
+```
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+### 6. Start the frontend in development mode
 
-<!-- CONTACT -->
-## Contact
+Open another terminal:
 
-Ioana Tiplea - ioanatiplea94@gmail.com  - [LinkedIn](https://www.linkedin.com/in/ioana-tiplea/)
+```bash
+cd client
+npm start
+```
 
-Project Link: [https://github.com/ioanat94/netflix](https://github.com/ioanat94/netflix)
+## API Routes
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register user |
+| POST | `/api/auth/login` | Login user |
+| GET | `/api/movies` | Get movies |
+| GET | `/api/movies/:id` | Get movie by ID |
+| GET | `/api/movies/search` | Search movies |
+| GET | `/api/lists` | Get movie lists |
+| PUT | `/api/users/:id` | Update user |
+| DELETE | `/api/users/:id` | Delete user |
+
+## Deployment
+
+MyFlix was deployed on AWS EC2 Ubuntu using:
+
+- AWS EC2 for hosting
+- Nginx for web server configuration
+- PM2 for Node.js process management
+- MongoDB Atlas for cloud database
+- Cloudflare Tunnel for public access
+
+## Future Improvements
+
+- Personal Watchlist
+- User profile management
+- Movie categories and filters
+- Improved admin dashboard
+
+## Author
+
+**Yogeshwari Sawant**
+
+MCA Graduate | Aspiring Cloud & DevOps Engineer

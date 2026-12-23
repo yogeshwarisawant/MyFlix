@@ -9,6 +9,13 @@ const UserSchema = new mongoose.Schema(
       type: String,
     },
     isAdmin: { type: Boolean, default: false },
+
+    watchlist: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Movie',
+      },
+    ],
   },
   { timestamps: true }
 );

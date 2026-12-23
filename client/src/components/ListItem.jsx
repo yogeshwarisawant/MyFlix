@@ -33,10 +33,19 @@ function ListItem({ index, item }) {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        <img src={movie.imageSmall} alt='Show Preview' />
+        <img
+  src={movie.imageSmall || "/images/myflix-poster.jpg"}
+  alt={movie.title || "Movie Preview"}
+/>
         {isHovered && (
           <>
-            <video src={movie.trailer} autoPlay muted loop />
+            <video
+  src={movie.trailer}
+  autoPlay
+  muted
+  loop
+  playsInline
+/>
             <div className='itemInfo'>
               <div className='icons'>
                 <PlayArrow className='play' />

@@ -55,11 +55,13 @@ function Featured({ type, setGenre }) {
         className='featured-header'
       />
       <div className='info'>
-        <img
-          src={movie.imageTitle}
-          alt='Featured Title'
-          className='featured-title'
-        />
+        {movie.imageTitle && (
+  <img
+    src={movie.imageTitle}
+    alt='Featured Title'
+    className='featured-title'
+  />
+)}
         <span className='description'>{movie.description}</span>
         <div className='buttons'>
           <Link
